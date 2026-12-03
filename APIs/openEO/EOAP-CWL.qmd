@@ -9,7 +9,7 @@ aliases:
 
 With openEO, it is now possible to run CWL ([Common Workflow Language](https://www.commonwl.org/)) in the `run_udf` process.
 Workflows will be executed using Calrissian on Kubernetes.
-First read the general CWL documentation from `openeo-geopyspark-driver`: [udf-eoap-cwl.md](https://github.com/Open-EO/openeo-geopyspark-driver/blob/master/docs/udf-eoap-cwl.md)
+First read the general CWL documentation from `openeo-geopyspark-driver`: [udf-eoap-cwl.md](https://github.com/Open-EO/openeo-geopyspark-driver/blob/master/docs/udf-eoap-cwl.md).
 On the CDSE backend, there are some extra features, which are described on this page.
 
 
@@ -27,7 +27,7 @@ You can use these instead of your own credentials. This way, your Docker images 
 
 ## Docker images
 
-CWL allows to use docker images to run code. For example:
+CWL allows to use Docker images to run code. For example:
 
 ```yaml
 requirements:
@@ -38,13 +38,14 @@ requirements:
 Only whitelisted Docker images can be used in the cluster. Contact us
 through [support](https://helpcenter.dataspace.copernicus.eu/hc/en-gb/requests/new) if you have custom images that need
 to be whitelisted. You might need to create an account. We check the whitelisting on a case-by-case basis.
-As of February 2026, only Docker images that can be pulled without credentials are used.
+As of February 2026, only Docker images that can be pulled without credentials can be used.
 
 ## Resource usage limits
 
 Increasing requested resources increases credit usage.
-The maximum amount available is deployment specific, but would be around 20GB of RAM and 7 cores.
+The maximum amount available is deployment specific, but is around 20 GB of RAM and 7 cores.
 If your job gets stuck without being processed, consider lowering the requested resources.
+Prefer to put `ramMin` and `ramMax` on the same value for best pod scheduling.
 
 ## Debugging locally
 
@@ -59,6 +60,8 @@ cwltool \
   --force-docker-pull \
   --no-read-only \
   --parallel \
+  --strict-memory-limit \
+  --default-container=ghcr.io/open-eo/openeo-calrissian-default:1.1.0 \
   --preserve-environment=AWS_ENDPOINT_URL_S3 \
   --preserve-environment=AWS_ACCESS_KEY_ID \
   --preserve-environment=AWS_SECRET_ACCESS_KEY \
