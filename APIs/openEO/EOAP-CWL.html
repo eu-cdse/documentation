@@ -3026,7 +3026,7 @@ window.onload = function() {
 </header>
 
 
-<p>With openEO, it is now possible to run CWL (<a href="https://www.commonwl.org/">Common Workflow Language</a>) in the <code>run_udf</code> process. Workflows will be executed using Calrissian on Kubernetes. First read the general CWL documentation from <code>openeo-geopyspark-driver</code>: <a href="https://github.com/Open-EO/openeo-geopyspark-driver/blob/master/docs/udf-eoap-cwl.md">udf-eoap-cwl.md</a> On the CDSE backend, there are some extra features, which are described on this page.</p>
+<p>With openEO, it is now possible to run CWL (<a href="https://www.commonwl.org/">Common Workflow Language</a>) in the <code>run_udf</code> process. Workflows will be executed using Calrissian on Kubernetes. First read the general CWL documentation from <code>openeo-geopyspark-driver</code>: <a href="https://github.com/Open-EO/openeo-geopyspark-driver/blob/master/docs/udf-eoap-cwl.md">udf-eoap-cwl.md</a>. On the CDSE backend, there are some extra features, which are described on this page.</p>
 <section id="s3-access" class="level2">
 <h2 class="anchored" data-anchor-id="s3-access">S3 access</h2>
 <p>CWL workflows running on this backend will receive short-lived S3 credentials with read-only access to the <code>eodata</code> bucket on CDSE. Those credentials will be available in the following environment variables:</p>
@@ -3039,15 +3039,15 @@ window.onload = function() {
 </section>
 <section id="docker-images" class="level2">
 <h2 class="anchored" data-anchor-id="docker-images">Docker images</h2>
-<p>CWL allows to use docker images to run code. For example:</p>
+<p>CWL allows to use Docker images to run code. For example:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">requirements</span><span class="kw">:</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">class</span><span class="kw">:</span><span class="at"> DockerRequirement</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dockerPull</span><span class="kw">:</span><span class="at"> ghcr.io/cloudinsar/openeo_insar:20260219T1446</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Only whitelisted Docker images can be used in the cluster. Contact us through <a href="https://helpcenter.dataspace.copernicus.eu/hc/en-gb/requests/new">support</a> if you have custom images that need to be whitelisted. You might need to create an account. We check the whitelisting on a case-by-case basis. As of February 2026, only Docker images that can be pulled without credentials are used.</p>
+<p>Only whitelisted Docker images can be used in the cluster. Contact us through <a href="https://helpcenter.dataspace.copernicus.eu/hc/en-gb/requests/new">support</a> if you have custom images that need to be whitelisted. You might need to create an account. We check the whitelisting on a case-by-case basis. As of February 2026, only Docker images that can be pulled without credentials can be used.</p>
 </section>
 <section id="resource-usage-limits" class="level2">
 <h2 class="anchored" data-anchor-id="resource-usage-limits">Resource usage limits</h2>
-<p>Increasing requested resources increases credit usage. The maximum amount available is deployment specific, but would be around 20GB of RAM and 7 cores. If your job gets stuck without being processed, consider lowering the requested resources.</p>
+<p>Increasing requested resources increases credit usage. The maximum amount available is deployment specific, but is around 20 GB of RAM and 7 cores. If your job gets stuck without being processed, consider lowering the requested resources. Prefer to put <code>ramMin</code> and <code>ramMax</code> on the same value for best pod scheduling.</p>
 </section>
 <section id="debugging-locally" class="level2">
 <h2 class="anchored" data-anchor-id="debugging-locally">Debugging locally</h2>
@@ -3057,10 +3057,12 @@ window.onload = function() {
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--force-docker-pull</span> <span class="dt">\</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--no-read-only</span> <span class="dt">\</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--parallel</span> <span class="dt">\</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">--preserve-environment</span><span class="op">=</span>AWS_ENDPOINT_URL_S3 <span class="dt">\</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">--preserve-environment</span><span class="op">=</span>AWS_ACCESS_KEY_ID <span class="dt">\</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">--preserve-environment</span><span class="op">=</span>AWS_SECRET_ACCESS_KEY <span class="dt">\</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  example_workflow.cwl example_parameters.json</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">--strict-memory-limit</span> <span class="dt">\</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">--default-container</span><span class="op">=</span>ghcr.io/open-eo/openeo-calrissian-default:1.1.0 <span class="dt">\</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">--preserve-environment</span><span class="op">=</span>AWS_ENDPOINT_URL_S3 <span class="dt">\</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">--preserve-environment</span><span class="op">=</span>AWS_ACCESS_KEY_ID <span class="dt">\</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">--preserve-environment</span><span class="op">=</span>AWS_SECRET_ACCESS_KEY <span class="dt">\</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  example_workflow.cwl example_parameters.json</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 
 
 </section>
