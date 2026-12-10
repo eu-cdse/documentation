@@ -412,4 +412,31 @@ For `coefficient="gamma0-terrain"`, the `rtc_algorithm` option selects how σ⁰
 - Small, D. (2011). Flattening Gamma: Radiometric Terrain Correction for SAR Imagery. *IEEE TGRS* 49(8), 3081–3093. [doi:10.1109/TGRS.2011.2120616](https://doi.org/10.1109/TGRS.2011.2120616)
 - ISCE3, `cxx/isce3/geometry/RTC.cpp`, Caltech/JPL, Apache-2.0: <https://github.com/isce-framework/isce3>
 
-The full documentation is in the [module README on GitHub](https://github.com/Open-EO/openeo-geotrellis-extensions/blob/develop/sar-terrain-correction/README.md), and the parameters are defined in [`SarBackscatterParameters.scala`](https://github.com/Open-EO/openeo-geotrellis-extensions/blob/develop/sar-terrain-correction/src/main/scala/org/openeo/sar/SarBackscatterParameters.scala).
+The full documentation is in the [module README on GitHub](https://github.com/Open-EO/openeo-geotrellis-extensions/blob/develop/sar-terrain-correction/README.md).
+
+### Validation
+
+A validation was performed by comparing to:
+
+- Sigma0 from the previous 'Orfeo Toolbox' based implementation.
+- Gamma0 10m computed on-demand via Alaska Satellite Facility (ASF) [Hyp3 API](https://hyp3-docs.asf.alaska.edu/using/sdk_api/#hyp3_sdk.HyP3.submit_rtc_job)
+- Opera 30m gamma0 distributed by ASF
+- SNAP toolbox products distributed by Terrascope
+- Sentinelhub gamma0 products
+
+The validation was run on sites reference in other publications, selected to cover a range of terrain.
+
+The comparison with the previous version for sigma0 mainly revealed a different treatment for
+pixels with very low values, which is mostly visible in the HH polarization, for instance over water.
+This difference was however also present already when comparing Orfeo products to Sentinel Toolbox output.
+
+The image below shows an except from the comparison to Hyp3 products. The first row contains
+regression plots for 90mx90m pixel blocks, while the second row plots backscatter as a 
+function of local incidence angle, which should be flat for a 'perfect' gamma0.
+
+The actual products are available in a [Portolan catalog](https://browser.portolan-sdi.org/#/external/s3.waw3-1.cloudferro.com/swift/v1/openeo-examples/gamma_rtc_validation/catalog.json)
+where you can download for easy comparison.
+
+![Gamma0 openEO vs Hyp3 regression](validation.png)
+
+
